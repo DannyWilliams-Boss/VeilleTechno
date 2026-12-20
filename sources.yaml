@@ -25,7 +25,7 @@ sources:
     etiquette: presse
     sujets: [souverainete, opensource, ia_cyber]
   - nom: JDN
-    url: https://www.journaldunet.com/rss/   # à confirmer dans le navigateur
+    url: https://www.journaldunet.com/rss/
     etiquette: presse
     sujets: [ia_metiers, souverainete, ia_avancees]
 

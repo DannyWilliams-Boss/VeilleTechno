@@ -45,6 +45,10 @@ FENETRE_HEURES = 48
 # Nom sous lequel le script se présente aux sites (User-Agent)
 USER_AGENT = "VeilleTechno/1.0 (veille technologique personnelle, lecteur RSS)"
 
+# Durée pendant laquelle on se souvient d'un article dans data/deja_vus.json.
+# Au-delà, on l'oublie : il est de toute façon trop vieux pour la fenêtre de 48 h.
+DUREE_MEMOIRE_JOURS = 30
+
 # Longueur maximale de la courte description
 LONGUEUR_DESCRIPTION = 300
 
@@ -211,6 +215,20 @@ def enregistrer_deja_vus(deja_vus):
         json.dump(deja_vus, fichier, ensure_ascii=False, indent=2)
 
 
+def purger_deja_vus(deja_vus):
+    """
+    Renvoie un nouveau dictionnaire sans les articles vus il y a plus de
+    DUREE_MEMOIRE_JOURS jours, pour que le fichier ne grossisse pas sans fin.
+    """
+    date_limite = datetime.now(timezone.utc) - timedelta(days=DUREE_MEMOIRE_JOURS)
+    a_garder = {}
+    for identifiant, date_vu in deja_vus.items():
+        # La date est enregistrée en texte (format ISO) : on la reconvertit en date
+        if datetime.fromisoformat(date_vu) >= date_limite:
+            a_garder[identifiant] = date_vu
+    return a_garder
+
+
 def retirer_deja_vus(articles, deja_vus):
     """Garde seulement les articles jamais vus (ni lors d'un lancement précédent, ni en double dans ce lancement)."""
     nouveaux = []
@@ -297,6 +315,12 @@ def main():
         maintenant = datetime.now(timezone.utc).isoformat()
         for article in nouveaux:
             deja_vus[article["id"]] = maintenant
+
+        nb_avant = len(deja_vus)
+        deja_vus = purger_deja_vus(deja_vus)
+        journal.info("%d articles de plus de %d jours oubliés",
+                     nb_avant - len(deja_vus), DUREE_MEMOIRE_JOURS)
+
         enregistrer_deja_vus(deja_vus)
         journal.info("%d articles ajoutés à data/deja_vus.json", len(nouveaux))
 
