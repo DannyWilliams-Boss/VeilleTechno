@@ -1,0 +1,130 @@
+# Liste blanche des sources de la veille (version 1, 20/12/2026)
+# Chaque source : nom, adresse du flux RSS/Atom, étiquette de fiabilité, sujets qu'elle couvre.
+# Étiquettes : institution | presse | engagee
+# Sujets :
+#   1 souverainete   Souveraineté numérique : la France peut-elle se passer de Microsoft ?
+#   2 ipv6           IPv6 en France
+#   3 opensource     Open source en entreprise : jusqu'où, et quelles limites ?
+#   4 ia_ecologie    L'impact environnemental réel de l'IA
+#   5 ia_metiers     Quels métiers informatiques l'IA transforme-t-elle ?
+#   6 ia_cyber       L'IA dans la cybersécurité
+#   7 ia_avancees    Les avancées majeures de l'IA
+
+sources:
+  # --- Presse généraliste tech (plusieurs sujets) ---
+  - nom: Next
+    url: https://next.ink/feed/
+    etiquette: presse
+    sujets: [souverainete, opensource, ia_ecologie, ia_metiers, ia_cyber, ipv6]
+  - nom: Le Monde Informatique
+    url: https://www.lemondeinformatique.fr/flux-rss/thematique/toutes-les-actualites/rss.xml
+    etiquette: presse
+    sujets: [souverainete, opensource, ia_metiers, ia_cyber, ia_avancees]
+  - nom: LeMagIT
+    url: https://www.lemagit.fr/rss/ContentSyndication.xml
+    etiquette: presse
+    sujets: [souverainete, opensource, ia_cyber]
+  - nom: JDN
+    url: https://www.journaldunet.com/rss/
+    etiquette: presse
+    sujets: [ia_metiers, souverainete, ia_avancees]
+
+  # --- IPv6 ---
+  - nom: Arcep (Internet et numérique)
+    url: https://www.arcep.fr/actualites/suivre-actualite-regulation-arcep/grand-dossier-internet-et-numerique/rss.xml
+    etiquette: institution
+    sujets: [ipv6]
+  - nom: Arcep (communiqués)
+    url: https://www.arcep.fr/actualites/suivre-actualite-regulation-arcep/communiques-de-presse/rss.xml
+    etiquette: institution
+    sujets: [ipv6]
+  - nom: Blog de Stéphane Bortzmeyer
+    url: https://www.bortzmeyer.org/feed-full.atom
+    etiquette: presse
+    sujets: [ipv6]
+  - nom: RIPE Labs
+    url: https://labs.ripe.net/rss/
+    etiquette: institution
+    sujets: [ipv6]
+
+  # --- Open source ---
+  - nom: April
+    url: https://www.april.org/fr/rss.xml
+    etiquette: engagee
+    sujets: [opensource, souverainete]
+  - nom: LWN.net
+    url: https://lwn.net/headlines/rss
+    etiquette: presse
+    sujets: [opensource]
+  - nom: The New Stack
+    url: https://thenewstack.io/feed/
+    etiquette: presse
+    sujets: [opensource, ia_metiers]
+
+  # --- IA et écologie ---
+  - nom: The Shift Project
+    url: https://theshiftproject.org/feed/
+    etiquette: engagee
+    sujets: [ia_ecologie]
+  - nom: Carbon Brief
+    url: https://www.carbonbrief.org/feed/
+    etiquette: presse
+    sujets: [ia_ecologie]
+  - nom: MIT Technology Review
+    url: https://www.technologyreview.com/feed/
+    etiquette: presse
+    sujets: [ia_ecologie, ia_metiers, ia_avancees]
+
+  # --- IA et métiers ---
+  - nom: Stack Overflow Blog
+    url: https://stackoverflow.blog/feed/
+    etiquette: engagee
+    sujets: [ia_metiers]
+
+  # --- IA et cybersécurité ---
+  - nom: CERT-FR (bulletins d'actualité)
+    url: https://cert.cyber.gouv.fr/actualite/feed/
+    etiquette: institution
+    sujets: [ia_cyber]
+  - nom: CERT-FR (menaces et incidents)
+    url: https://cert.cyber.gouv.fr/cti/feed/
+    etiquette: institution
+    sujets: [ia_cyber]
+  - nom: CNIL
+    url: https://www.cnil.fr/fr/rss.xml
+    etiquette: institution
+    sujets: [ia_cyber]
+  - nom: BleepingComputer
+    url: https://www.bleepingcomputer.com/feed/
+    etiquette: presse
+    sujets: [ia_cyber]
+  - nom: The Hacker News
+    url: https://feeds.feedburner.com/TheHackersNews
+    etiquette: presse
+    sujets: [ia_cyber]
+
+  # --- Avancées de l'IA ---
+  - nom: Google DeepMind
+    url: https://deepmind.google/blog/rss.xml
+    etiquette: engagee
+    sujets: [ia_avancees, ia_cyber]
+  - nom: OpenAI
+    url: https://openai.com/news/rss.xml
+    etiquette: engagee
+    sujets: [ia_avancees]
+  - nom: Mistral AI
+    url: https://mistral.ai/news/rss
+    etiquette: engagee
+    sujets: [ia_avancees]
+  - nom: Sakana AI
+    url: https://sakana.ai/feed.xml
+    etiquette: engagee
+    sujets: [ia_avancees]
+  - nom: Quanta Magazine
+    url: https://www.quantamagazine.org/feed/
+    etiquette: presse
+    sujets: [ia_avancees]
+
+# Mises de côté en version 1 (pas de flux RSS officiel trouvé le 20/12/2026) :
+# ADEME, AIE/IEA, OCDE, APEC, DARES, DINUM, CNLL, Afnic, ENISA, Anthropic.
+# Retirée : Nature (flux trop bruité : articles de recherche et corrections).
