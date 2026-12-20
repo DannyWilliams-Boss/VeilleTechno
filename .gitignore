@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Mémoire locale des articles déjà vus (veille)
+data/deja_vus.json
