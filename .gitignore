@@ -224,3 +224,6 @@ __marimo__/
 
 # Mémoire locale des articles déjà vus (veille)
 data/deja_vus.json
+
+# Fichiers du jour créés par ia.py (on décidera à l'étape 5)
+data/veille_*.json
