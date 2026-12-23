@@ -58,7 +58,7 @@ SUJETS = {
     "ipv6": "IPv6 en France",
     "opensource": "Open source en entreprise",
     "ia_ecologie": "Impact environnemental de l'IA",
-    "ia_metiers": "IA et métiers informatiques",
+    "ia_metiers": "IA et métiers de l'informatique",
     "ia_cyber": "IA et cybersécurité",
     "ia_avancees": "Avancées majeures de l'IA",
 }
@@ -122,8 +122,10 @@ def date_article(entree):
 
 def nettoyer_description(texte):
     """Retire le HTML d'une description et la raccourcit."""
-    texte = re.sub(r"<[^>]+>", " ", texte or "")   # enlève les balises <...>
-    texte = html.unescape(texte)                    # &eacute; -> é, etc.
+    # On décode d'abord : certains flux (LeMagIT) écrivent leurs balises &lt;p&gt;
+    texte = html.unescape(texte or "")              # &lt;p&gt; -> <p>, &eacute; -> é, etc.
+    texte = re.sub(r"<[^>]+>", " ", texte)          # enlève les balises <...>
+    texte = html.unescape(texte)                    # codes encodés deux fois (&amp;nbsp;)
     texte = " ".join(texte.split())                 # espaces et retours à la ligne en trop
     if len(texte) > LONGUEUR_DESCRIPTION:
         texte = texte[:LONGUEUR_DESCRIPTION].rsplit(" ", 1)[0] + "…"

@@ -111,7 +111,7 @@ sources:
   - nom: OpenAI
     url: https://openai.com/news/rss.xml
     etiquette: engagee
-    sujets: [ia_avancees]
+    sujets: [ia_avancees, ia_cyber]
   - nom: Mistral AI
     url: https://mistral.ai/news/rss
     etiquette: engagee
