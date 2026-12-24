@@ -1,0 +1,76 @@
+# Étape 5 : lance la veille chaque matin sur une machine de GitHub.
+
+name: Veille quotidienne
+
+# 1. Déclenchement : seulement l'horaire et le bouton manuel.
+#    Pas de push ni de pull_request, pour que personne d'autre ne puisse utiliser les clés.
+on:
+  schedule:
+    - cron: "7 5 * * *"  # minute 7, heure 5, tous les jours
+      timezone: "Europe/Paris"
+  workflow_dispatch:
+
+# 2. Droits : seulement l'écriture dans le contenu du dépôt, pour enregistrer la mémoire
+permissions:
+  contents: write
+
+# 3. Une seule exécution à la fois : la suivante attend la fin de celle en cours
+concurrency:
+  group: veille
+  cancel-in-progress: false
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      # Toujours la dernière version de main : même en relançant une ancienne exécution,
+      # on voit ainsi que la veille du jour a déjà été envoyée
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Installer Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Installer les bibliothèques
+        id: installation
+        run: pip install -r requirements.txt
+
+      # 75 minutes au maximum, pour garder du temps pour l'envoi et l'enregistrement
+      - name: Choisir et résumer les articles (ia.py)
+        timeout-minutes: 75
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python ia.py
+
+      # Lancé même si ia.py a échoué, mais pas si l'installation a échoué
+      - name: Envoyer sur Telegram (envoi.py)
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python envoi.py
+
+      # always() : lancé même après un échec ou une annulation, pour ne pas oublier un envoi fait
+      - name: Enregistrer la mémoire dans le dépôt
+        if: ${{ always() && steps.installation.outcome == 'success' }}
+        run: |
+          git add data/deja_vus.json data/veille_*.json
+          if git diff --cached --quiet; then
+            echo "Aucun changement : pas de commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Veille du $(TZ=Europe/Paris date +%F)"
+          # Si main a changé pendant l'exécution, on place notre commit après les nouveaux
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+# Si ia.py ou envoi.py échoue, GitHub marque l'exécution « en échec », même si la suite réussit.

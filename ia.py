@@ -8,6 +8,7 @@ Pour chaque sujet, ce script :
 
 À la fin, il affiche un bilan. Quand les 7 sujets sont traités, il enregistre aussi
 les articles retenus dans data/veille_AAAA-MM-JJ.json (pas avec --sujet).
+Si les 7 sujets sont en panne, il enregistre ce fichier puis se termine en échec.
 
 Si le fichier du jour est déjà marqué comme envoyé ("envoye": true), le script s'arrête
 tout de suite, pour ne pas envoyer deux veilles le même jour (sauf avec --sujet).
@@ -30,6 +31,7 @@ import argparse
 import json
 import logging
 import os
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -509,6 +511,10 @@ def main():
     else:
         chemin = enregistrer_veille(bilans)
         journal.info("Fichier du jour enregistré : %s", chemin)
+        # Code de sortie 1 = échec : GitHub Actions pourra ainsi prévenir par e-mail
+        if all(bilan["etat"] == "en panne" for bilan in bilans):
+            journal.error("Tous les sujets sont en panne : fin en échec")
+            sys.exit(1)
 
 
 if __name__ == "__main__":

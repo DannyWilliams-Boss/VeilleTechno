@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-23",
+  "envoye": true,
+  "articles": [
+    {
+      "id": "98b82a2d-0dce-488e-9693-6926338d6bf0",
+      "sujet": "ia_metiers",
+      "titre": "Coding agents are giving everyone decision fatigue",
+      "lien": "https://stackoverflow.blog/2026/12/22/coding-agents-are-giving-everyone-decision-fatigue/",
+      "source": "Stack Overflow Blog",
+      "etiquette": "engagee",
+      "date": "2026-12-22T15:14:37+00:00",
+      "resume": "Le quotidien des ingénieurs logiciels évolue, une part croissante de leur temps passant de l'écriture directe de code à la structuration de requêtes et à la relecture. Cette mutation rend les journées de travail plus denses et plus intenses. L'usage de ces agents de programmation entraîne ainsi une fatigue décisionnelle accrue chez les développeurs.",
+      "raison": "L'article traite directement de la transformation du travail des ingénieurs logiciels face aux agents d'IA générative de code.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+      "sujet": "ia_cyber",
+      "titre": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+      "lien": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+      "source": "BleepingComputer",
+      "etiquette": "presse",
+      "date": "2026-12-23T09:34:17+00:00",
+      "resume": "ServiceNow a averti ses clients de corriger une vulnérabilité zero‑day critique dans sa plateforme d’IA. Cette faille est déjà exploitée par des acteurs malveillants.",
+      "raison": "L’article décrit une attaque IA et la réponse de défense, correspondant à l’angle recherché.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://openai.com/index/chatgpt-financial-services-updates",
+      "sujet": "ia_avancees",
+      "titre": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "lien": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "OpenAI",
+      "etiquette": "engagee",
+      "date": "2026-12-22T19:00:00+00:00",
+      "resume": "OpenAI a lancé une nouvelle version de ChatGPT destinée aux services financiers, fonctionnant avec le modèle GPT-6.3 Astra. Cette déclinaison apporte un raisonnement financier renforcé, une recherche financière améliorée, des outils de filtrage d'entreprises et des données financières élargies.",
+      "raison": "L'article présente l'intégration d'un nouveau modèle d'OpenAI, GPT-6.3 Astra, avec des capacités de raisonnement spécialisées.",
+      "ia": "gemini-3.8-flash"
+    }
+  ],
+  "sujets_en_panne": [],
+  "envoye_le": "2026-12-23T20:57:23+01:00"
+}
