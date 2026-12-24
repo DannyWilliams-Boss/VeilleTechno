@@ -9,6 +9,9 @@ Pour chaque sujet, ce script :
 À la fin, il affiche un bilan. Quand les 7 sujets sont traités, il enregistre aussi
 les articles retenus dans data/veille_AAAA-MM-JJ.json (pas avec --sujet).
 
+Si le fichier du jour est déjà marqué comme envoyé ("envoye": true), le script s'arrête
+tout de suite, pour ne pas envoyer deux veilles le même jour (sauf avec --sujet).
+
 L'IA principale est Gemini (gemini-3.8-flash). Si elle échoue (erreur réseau,
 quota dépassé, réponse illisible), on bascule sur Groq (openai/gpt-oss-120b).
 Si son quota est dépassé (erreur 429), on garde Groq pour tous les sujets suivants.
@@ -30,7 +33,8 @@ import os
 import time
 import urllib.error
 import urllib.request
-from datetime import date
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import collecte
 
@@ -38,6 +42,9 @@ import collecte
 # ---------------------------------------------------------------------------
 # 1. Réglages
 # ---------------------------------------------------------------------------
+
+# Le jour de la veille est toujours celui de Paris, quel que soit le réglage de l'ordinateur
+FUSEAU = ZoneInfo("Europe/Paris")
 
 FICHIER_ENV = collecte.DOSSIER_PROJET / ".env"
 FICHIER_CONSIGNE = collecte.DOSSIER_PROJET / "consigne_gemini.txt"
@@ -373,19 +380,44 @@ def afficher_bilan(nb_collectes, nb_nouveaux, bilans):
 # 5. Fichier du jour : data/veille_AAAA-MM-JJ.json
 # ---------------------------------------------------------------------------
 
+def jour_de_paris():
+    """Renvoie la date du jour à Paris, sous forme de texte (AAAA-MM-JJ)."""
+    return datetime.now(FUSEAU).date().isoformat()
+
+
+def chemin_veille(jour):
+    """Renvoie le chemin du fichier de la veille pour un jour donné (texte AAAA-MM-JJ)."""
+    return DOSSIER_DATA / f"veille_{jour}.json"
+
+
+def veille_deja_envoyee(jour):
+    """Indique si le fichier de ce jour existe et s'il est marqué comme envoyé."""
+    chemin = chemin_veille(jour)
+    if not chemin.exists():
+        return False
+    try:
+        contenu = json.loads(chemin.read_text(encoding="utf-8"))
+    except ValueError:
+        # Fichier abîmé (écriture interrompue, par exemple) : on le refera entièrement
+        journal.warning("Fichier du jour illisible, il sera remplacé : %s", chemin)
+        return False
+    return contenu.get("envoye") is True
+
+
 def enregistrer_veille(bilans):
     """
     Écrit les articles retenus et les sujets en panne dans le fichier du jour.
     Un deuxième lancement le même jour remplace le fichier. Renvoie son chemin.
     """
-    jour = date.today().isoformat()  # par exemple 2026-12-22
+    jour = jour_de_paris()  # par exemple 2026-12-22
     contenu = {
         "date": jour,
+        "envoye": False,  # envoi.py le passera à True après l'envoi sur Telegram
         "articles": [b["article"] for b in bilans if b["article"]],
         "sujets_en_panne": [b["sujet"] for b in bilans if b["etat"] == "en panne"],
     }
     DOSSIER_DATA.mkdir(exist_ok=True)  # crée le dossier data/ si besoin
-    chemin = DOSSIER_DATA / f"veille_{jour}.json"
+    chemin = chemin_veille(jour)
     with open(chemin, "w", encoding="utf-8") as fichier:
         json.dump(contenu, fichier, ensure_ascii=False, indent=2)
     return chemin
@@ -402,6 +434,12 @@ def main():
     analyseur.add_argument("--groq", action="store_true",
                            help="utiliser directement Groq au lieu de Gemini")
     options = analyseur.parse_args()
+
+    # Protection contre le double envoi. Avec --sujet, le fichier du jour n'est pas
+    # modifié : il n'y a donc aucun risque, et on peut continuer.
+    if not options.sujet and veille_deja_envoyee(jour_de_paris()):
+        journal.info("La veille du jour a déjà été envoyée : rien à faire, arrêt.")
+        return
 
     charger_env()
 
@@ -449,6 +487,8 @@ def main():
             ids_retenus.add(article["id"])
             bilan["etat"] = "retenu"
             bilan["article"] = {
+                # Identifiant repris de collecte.py : envoi.py le notera dans deja_vus.json
+                "id": article["id"],
                 "sujet": cle_sujet,
                 "titre": article["titre"],
                 "lien": article["lien"],
