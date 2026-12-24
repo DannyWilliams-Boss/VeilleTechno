@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-24",
+  "envoye": true,
+  "articles": [
+    {
+      "id": "baa31ede-3af5-474e-b060-70dd536c4528",
+      "sujet": "ia_metiers",
+      "titre": "Agents on a leash: Agentic AI remains mostly single-agent and monitored at work",
+      "lien": "https://stackoverflow.blog/2026/12/24/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work/",
+      "source": "Stack Overflow Blog",
+      "etiquette": "engagee",
+      "date": "2026-12-24T16:20:18+00:00",
+      "resume": "Selon une nouvelle enquête menée par Stack Overflow, l'usage de l'intelligence artificielle sous forme d'agents a presque doublé dans l'ingénierie logicielle, atteignant 59 %. Ces outils restent toutefois majoritairement cantonnés à un fonctionnement à agent unique et demeurent surveillés au travail.",
+      "raison": "L'article s'appuie sur une enquête chiffrée pour illustrer comment l'ingénierie logicielle intègre concrètement les agents IA et comment les équipes encadrent leur utilisation.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+      "sujet": "ia_cyber",
+      "titre": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+      "lien": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+      "source": "The Hacker News",
+      "etiquette": "presse",
+      "date": "2026-12-23T19:36:16+00:00",
+      "resume": "Anthropic a publié une version mise à jour de son scanner de vulnérabilités OSS Scanner. Selon l'entreprise, les mainteneurs de projets open source ont corrigé 21 337 failles de sécurité signalées par cet outil d'analyse basé sur l'IA depuis son lancement. Au total, le programme a transmis environ 85 077 rapports de vulnérabilités.",
+      "raison": "L'article illustre concrètement l'usage de l'IA côté défenseurs avec des résultats chiffrés sur la détection et la correction de failles logicielles.",
+      "ia": "gemini-3.8-flash"
+    }
+  ],
+  "sujets_en_panne": [],
+  "envoye_le": "2026-12-24T21:12:15+01:00"
+}
