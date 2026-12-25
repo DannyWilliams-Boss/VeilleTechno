@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-25",
+  "envoye": true,
+  "articles": [
+    {
+      "id": "https://thenewstack.io/?p=22847144",
+      "sujet": "ia_metiers",
+      "titre": "Agentic AI resilience requires more than automating SRE firefighting",
+      "lien": "https://thenewstack.io/agentic-ai-sre-resilience/",
+      "source": "The New Stack",
+      "etiquette": "presse",
+      "date": "2026-12-23T15:00:00+00:00",
+      "resume": "Using artificial intelligence for site reliability engineering (AI SRE) is becoming an obvious and increasingly popular practice, but the article notes that resilience requires more than merely automating firefighting tasks.",
+      "raison": "L’article traite directement de la transformation d’un métier informatique (SRE) par l’IA et indique les adaptations nécessaires.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "sujet": "ia_cyber",
+      "titre": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "lien": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "source": "BleepingComputer",
+      "etiquette": "presse",
+      "date": "2026-12-24T13:02:50+00:00",
+      "resume": "PaperCut warns that hackers are using AI tools to exploit complex chains of vulnerabilities in internet‑facing NG and MF servers.",
+      "raison": "L’article traite précisément de l’usage de l’IA par les attaquants pour cibler des serveurs, correspondant à l’angle demandé.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.quantamagazine.org/?p=170255",
+      "sujet": "ia_avancees",
+      "titre": "The Year Mathematics Changed Forever",
+      "lien": "https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/",
+      "source": "Quanta Magazine",
+      "etiquette": "presse",
+      "date": "2026-12-23T15:18:59+00:00",
+      "resume": "Le vidéo récapitulatif des plus grandes percées en mathématiques de l'année a dû suivre le rythme d’un afflux de preuves révolutionnaires générées par l’IA, montrant que les démonstrations assistées par IA transforment le domaine.",
+      "raison": "L’article porte sur des preuves mathématiques inédites rendues possibles par l’IA, une avancée scientifique majeure.",
+      "ia": "openai/gpt-oss-120b"
+    }
+  ],
+  "sujets_en_panne": [],
+  "envoye_le": "2026-12-25T12:41:19+01:00"
+}
