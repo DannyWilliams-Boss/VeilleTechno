@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-26",
+  "envoye": true,
+  "articles": [
+    {
+      "id": "https://lwn.net/Articles/1116500/",
+      "sujet": "opensource",
+      "titre": "Anacron backdoor discovered in Debian",
+      "lien": "https://lwn.net/Articles/1116500/",
+      "source": "LWN.net",
+      "etiquette": "presse",
+      "date": "2026-12-25T17:18:31+00:00",
+      "resume": "Charlie Schaezlein a signalé une porte dérobée dans le paquet anacron de Debian, touchant les versions 2.3-46 à 2.3-53, introduite en décembre 2025 comme correction de bug. Il a fourni les détails de la porte dérobée ainsi qu’un script Python pour vérifier la vulnérabilité. Un paquet mis à jour est disponible.",
+      "raison": "Article pertinent car il montre une faille de sécurité dans un composant open source, illustrant les limites de son usage en entreprise.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://next.ink/?p=275542",
+      "sujet": "ia_ecologie",
+      "titre": "La quantification à l’épreuve : on a testé 12 versions de Qwen4-35B-A3B, de BF16 à Q1",
+      "lien": "https://next.ink/275542/la-quantification-a-lepreuve-on-a-teste-12-versions-de-qwen4-35b-a3b-de-bf16-a-q1/",
+      "source": "Next",
+      "etiquette": "presse",
+      "date": "2026-12-24T14:15:16+00:00",
+      "resume": "L’article teste 12 variantes du modèle Qwen4‑35B‑A3B, en appliquant des niveaux de quantification de BF16 à Q1, afin de réduire la mémoire nécessaire et de faire tourner le modèle sur des cartes graphiques plus petites. Il examine l’impact de la réduction de la taille des poids (de moitié à près de dix fois) sur les performances et la vitesse de génération des réponses.",
+      "raison": "Il traite directement de la quantification des LLM, un levier concret de l’IA frugale et de son impact environnemental.",
+      "ia": "openai/gpt-oss-120b"
+    }
+  ],
+  "sujets_en_panne": [],
+  "envoye_le": "2026-12-26T10:02:06+01:00"
+}
