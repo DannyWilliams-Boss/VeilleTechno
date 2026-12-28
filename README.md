@@ -7,14 +7,14 @@ J'ai créé ce projet pour suivre des sujets qui me tiennent à cœur, sans devo
 ## Ce que je suis
 
 - La souveraineté numérique
-- IPv6 en France
+- Les réseaux et Internet
 - L'open source en entreprise
 - L'impact environnemental de l'IA
 - L'IA et les métiers de l'informatique
-- L'IA et la cybersécurité
-- Les avancées majeures de l'IA
+- La cybersécurité
+- Les avancées de l'IA
 
-Je reçois **un article par sujet au maximum**. Si rien ne vaut le coup, je préfère ne rien recevoir.
+Je reçois jusqu'à **5 articles en cybersécurité** et **1 pour chacun des autres sujets**. Le résumé me permet de décider vite lesquels lire.
 
 ## Comment ça marche
 
@@ -67,6 +67,6 @@ Les clés restent dans `.env`, que Git ignore. Sur GitHub, elles sont rangées d
 
 ## En savoir plus
 
-La documentation technique, avec les schémas et mes choix expliqués, est sur [mon profil LinkedIn] --> DRIA BEZZINE
+La documentation technique, avec les schémas et mes choix expliqués, est sur [mon profil LinkedIn](https://www.linkedin.com/in/bezzinedria/).
 
 Projet sous [licence MIT](LICENSE).

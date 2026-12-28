@@ -4,7 +4,8 @@
 Pour chaque sujet, ce script :
   1. récupère les nouveaux articles (fonctions de collecte.py, sans rien enregistrer) ;
   2. envoie la liste numérotée à l'IA avec la consigne de consigne_gemini.txt ;
-  3. reçoit au plus un article choisi, avec son résumé en français.
+  3. reçoit les articles choisis, avec leurs résumés en français
+     (nombre maximum par sujet : voir MAX_ARTICLES).
 
 À la fin, il affiche un bilan. Quand les 7 sujets sont traités, il enregistre aussi
 les articles retenus dans data/veille_AAAA-MM-JJ.json (pas avec --sujet).
@@ -22,7 +23,7 @@ Les clés sont lues dans le fichier .env (GEMINI_API_KEY, GROQ_API_KEY).
 Utilisation :
   python ia.py --sujet ia_avancees   -> traite un seul sujet
   python ia.py                       -> traite tous les sujets
-  python ia.py --sujet ipv6 --groq   -> force l'utilisation de Groq (pour tester)
+  python ia.py --sujet cyber --groq  -> force l'utilisation de Groq (pour tester)
 
 Pour l'instant, data/deja_vus.json n'est jamais modifié par ce script.
 """
@@ -83,17 +84,37 @@ MAX_CANDIDATS = 40
 # Et nombre maximum venant d'une même source, pour qu'aucune ne prenne toute la place
 MAX_PAR_SOURCE = 8
 
+# Nombre maximum d'articles que l'IA peut choisir pour chaque sujet.
+# Pour en recevoir plus ou moins, il suffit de changer le nombre.
+MAX_ARTICLES = {
+    "souverainete": 1,
+    "reseaux": 1,
+    "opensource": 1,
+    "ia_ecologie": 1,
+    "ia_metiers": 1,
+    "cyber": 5,
+    "ia_avancees": 1,
+}
+
 # Angle à privilégier pour chaque sujet (repris du tableau des 7 sujets du brief)
 ANGLES = {
     "souverainete": "Peut-on se passer de Microsoft en France ? Enjeux et difficultés, "
                     "pour l'État et les entreprises.",
-    "ipv6": "Où en est la transition en France, et pourquoi est-elle si lente ?",
+    "reseaux": "Les grandes pannes d'Internet et leurs causes. "
+               "La fibre, la 5G et les opérateurs en France. L'avancée d'IPv6. "
+               "Les protocoles et les outils réseau utiles à un administrateur.",
     "opensource": "Jusqu'où peut-on l'utiliser, et quelles sont ses limites ?",
     "ia_ecologie": "L'impact réel, l'IA frugale et l'IA au service du climat.",
     "ia_metiers": "Quels métiers l'IA transforme, et comment s'y adapter.",
-    "ia_cyber": "L'IA côté défenseurs et côté attaquants.",
-    "ia_avancees": "Uniquement les avancées vraiment majeures : nouveaux modèles phares, "
-                   "innovations, percées scientifiques. "
+    "cyber": "Les cyberattaques et les fuites de données, surtout en France et en Europe. "
+             "Les failles graves dans des outils utilisés en entreprise. "
+             "Les changements de sécurité utiles à un administrateur, par exemple chez Microsoft. "
+             "L'usage de l'IA par les attaquants et les défenseurs. "
+             "Ne choisis pas deux articles sur le même événement. "
+             "Si une attaque est seulement revendiquée par des pirates, "
+             "précise-le dans le résumé.",
+    "ia_avancees": "Les nouveaux modèles, les innovations et les percées scientifiques, "
+                   "en commençant par les plus importants. "
                    "Écarte les articles sur la cybersécurité, traités dans un autre sujet.",
 }
 
@@ -168,6 +189,7 @@ def construire_consigne(cle_sujet, articles):
     return (modele
             .replace("{nom_sujet}", collecte.SUJETS[cle_sujet])
             .replace("{angle}", ANGLES[cle_sujet])
+            .replace("{nb_max}", str(MAX_ARTICLES[cle_sujet]))
             .replace("{liste_des_candidats}", formater_candidats(articles)))
 
 
@@ -271,39 +293,77 @@ def demander_groq(consigne):
     reponse = envoyer_requete(URL_GROQ, entetes, corps,
                               NB_TENTATIVES_GROQ, CODES_A_REESSAYER_GROQ,
                               avant_envoi=patienter_groq)
+    # Groq est limité à 8 000 jetons par minute, demande et réponse comprises
+    jetons = reponse.get("usage", {})
+    journal.info("Jetons Groq : %s au total (demande : %s, réponse : %s)",
+                 jetons.get("total_tokens"), jetons.get("prompt_tokens"),
+                 jetons.get("completion_tokens"))
     return reponse["choices"][0]["message"]["content"]
 
 
-def lire_reponse(texte, nb_articles):
+def nettoyer_texte(valeur):
+    """Renvoie le texte sans espaces autour, ou une chaîne vide si ce n'est pas du texte."""
+    return valeur.strip() if isinstance(valeur, str) else ""
+
+
+def lire_reponse(texte, nb_candidats, nb_max):
     """
     Vérifie la réponse de l'IA et la renvoie sous forme de dictionnaire
-    {"choix": int ou None, "resume": str, "raison": str}.
-    Lève une exception si la réponse ne respecte pas le format attendu.
+    {"articles": [{"numero": int, "resume": str, "raison": str}, ...], "raison": str}.
+    Un article mal rempli est ignoré, les autres sont gardés (nb_max au maximum).
+    Lève une exception si la réponse est illisible ou si tous les articles sont mal remplis.
     """
     texte = texte.strip()
     # Au cas où l'IA entoure quand même le JSON de ```json ... ```
     if texte.startswith("```"):
         texte = texte.strip("`").removeprefix("json").strip()
     donnees = json.loads(texte)
+    if not isinstance(donnees, dict) or not isinstance(donnees.get("articles"), list):
+        raise ValueError("la réponse ne contient pas de liste « articles »")
 
-    choix = donnees.get("choix")
-    if choix is not None:
-        choix = int(choix)
-        if not 1 <= choix <= nb_articles:
-            raise ValueError(f"numéro d'article hors liste : {choix}")
-        if not donnees.get("resume", "").strip():
-            raise ValueError("article choisi mais résumé vide")
+    gardes = []
+    numeros_gardes = set()
+    for element in donnees["articles"]:
+        if not isinstance(element, dict):
+            journal.warning("Article ignoré : format incorrect")
+            continue
+        numero = element.get("numero")
+        # Certaines IA écrivent le numéro entre guillemets : "3" au lieu de 3
+        if isinstance(numero, str) and numero.strip().isdecimal():
+            numero = int(numero)
+        resume = nettoyer_texte(element.get("resume"))
 
+        # type() et pas isinstance() : pour Python, True compterait comme le nombre 1
+        if type(numero) is not int or not 1 <= numero <= nb_candidats:
+            journal.warning("Article ignoré : numéro hors liste (%s)", numero)
+        elif numero in numeros_gardes:
+            journal.warning("Article ignoré : numéro %d en double", numero)
+        elif not resume:
+            journal.warning("Article ignoré : résumé vide (numéro %d)", numero)
+        else:
+            numeros_gardes.add(numero)
+            gardes.append({
+                "numero": numero,
+                "resume": resume,
+                "raison": nettoyer_texte(element.get("raison")),
+            })
+
+    # L'IA a choisi des articles, mais aucun n'est utilisable : c'est un échec
+    if donnees["articles"] and not gardes:
+        raise ValueError("tous les articles choisis sont mal remplis")
+
+    if len(gardes) > nb_max:
+        journal.warning("%d articles choisis : seuls les %d premiers sont gardés",
+                        len(gardes), nb_max)
     return {
-        "choix": choix,
-        "resume": donnees.get("resume", "").strip(),
-        "raison": donnees.get("raison", "").strip(),
+        "articles": gardes[:nb_max],
+        "raison": nettoyer_texte(donnees.get("raison")),
     }
 
 
-def choisir_article(cle_sujet, articles, forcer_groq=False):
+def choisir_articles(cle_sujet, articles, forcer_groq=False):
     """
-    Demande à l'IA de choisir un article parmi la liste.
+    Demande à l'IA de choisir des articles parmi la liste (une seule demande par sujet).
     Essaie Gemini puis Groq. Renvoie (résultat, nom du modèle utilisé).
     Gemini est ignoré si son quota a déjà été dépassé pendant ce lancement.
     """
@@ -316,7 +376,7 @@ def choisir_article(cle_sujet, articles, forcer_groq=False):
     for nom_modele, demander in services:
         try:
             texte = demander(consigne)
-            return lire_reponse(texte, len(articles)), nom_modele
+            return lire_reponse(texte, len(articles), MAX_ARTICLES[cle_sujet]), nom_modele
         except Exception as erreur:
             journal.warning("Échec avec %s -> %s : %s",
                             nom_modele, type(erreur).__name__, erreur)
@@ -337,25 +397,28 @@ def afficher_resultat(cle_sujet, articles, resultat, nom_modele):
     print("-" * 70)
     print(f"{collecte.SUJETS[cle_sujet].upper()}  ({len(articles)} candidats, {nom_modele})")
     print("-" * 70)
-    if resultat["choix"] is None:
+    if not resultat["articles"]:
         print("Aucun article retenu.")
-    else:
-        article = articles[resultat["choix"] - 1]
+        print()
+        print(f"  Raison : {resultat['raison']}")
+    for choix in resultat["articles"]:
+        article = articles[choix["numero"] - 1]
         print(f"• {article['titre']}")
         print(f"  {article['source']} [{article['etiquette']}]")
         print(f"  {article['lien']}")
         print()
-        print(f"  {resultat['resume']}")
-    print()
-    print(f"  Raison : {resultat['raison']}")
+        print(f"  {choix['resume']}")
+        print()
+        print(f"  Raison : {choix['raison']}")
+        print()
 
 
 def afficher_bilan(nb_collectes, nb_nouveaux, bilans):
     """
     Affiche le bilan final. bilans contient un dictionnaire par sujet traité :
-    sujet, nb_candidats, nb_envoyes, etat, article (ou None), ia (ou None).
+    sujet, nb_candidats, nb_envoyes, etat, articles (liste, vide si rien), ia (ou None).
     """
-    retenus = [b for b in bilans if b["etat"] == "retenu"]
+    nb_retenus = sum(len(b["articles"]) for b in bilans)
     en_panne = [b for b in bilans if b["etat"] == "en panne"]
 
     print()
@@ -363,15 +426,15 @@ def afficher_bilan(nb_collectes, nb_nouveaux, bilans):
     print("BILAN")
     print("=" * 70)
     print(f"Articles collectés : {nb_collectes}, dont {nb_nouveaux} nouveaux")
-    print(f"Articles retenus : {len(retenus)} pour {len(bilans)} sujet(s) traité(s)")
+    print(f"Articles retenus : {nb_retenus} pour {len(bilans)} sujet(s) traité(s)")
     print("\nPar sujet :")
     for bilan in bilans:
         print(f"  - {collecte.SUJETS[bilan['sujet']]}")
         print(f"      Candidats : {bilan['nb_candidats']}, dont {bilan['nb_envoyes']} envoyés à l'IA")
         print(f"      IA utilisée : {bilan['ia'] or 'aucune'}")
-        if bilan["article"]:
-            print(f"      Retenu : {bilan['article']['titre']} ({bilan['article']['source']})")
-        else:
+        for article in bilan["articles"]:
+            print(f"      Retenu : {article['titre']} ({article['source']})")
+        if not bilan["articles"]:
             print(f"      Retenu : rien ({bilan['etat']})")
 
     noms_en_panne = [collecte.SUJETS[b["sujet"]] for b in en_panne]
@@ -415,7 +478,7 @@ def enregistrer_veille(bilans):
     contenu = {
         "date": jour,
         "envoye": False,  # envoi.py le passera à True après l'envoi sur Telegram
-        "articles": [b["article"] for b in bilans if b["article"]],
+        "articles": [article for b in bilans for article in b["articles"]],
         "sujets_en_panne": [b["sujet"] for b in bilans if b["etat"] == "en panne"],
     }
     DOSSIER_DATA.mkdir(exist_ok=True)  # crée le dossier data/ si besoin
@@ -463,7 +526,7 @@ def main():
             "nb_candidats": len(tous_candidats),
             "nb_envoyes": len(candidats),
             "etat": "aucun candidat",  # corrigé plus bas si l'IA est interrogée
-            "article": None,
+            "articles": [],
             "ia": None,
         }
         bilans.append(bilan)
@@ -475,20 +538,18 @@ def main():
         journal.info("%s : %d candidats envoyés à l'IA",
                      collecte.SUJETS[cle_sujet], len(candidats))
         try:
-            resultat, nom_modele = choisir_article(cle_sujet, candidats, options.groq)
+            resultat, nom_modele = choisir_articles(cle_sujet, candidats, options.groq)
         except RuntimeError as erreur:
             journal.error("%s : %s", collecte.SUJETS[cle_sujet], erreur)
             bilan["etat"] = "en panne"
             continue
 
         bilan["ia"] = nom_modele
-        if resultat["choix"] is None:
-            bilan["etat"] = "aucun article ne convient"
-        else:
-            article = candidats[resultat["choix"] - 1]
+        bilan["etat"] = "retenu" if resultat["articles"] else "aucun article ne convient"
+        for choix in resultat["articles"]:
+            article = candidats[choix["numero"] - 1]
             ids_retenus.add(article["id"])
-            bilan["etat"] = "retenu"
-            bilan["article"] = {
+            bilan["articles"].append({
                 # Identifiant repris de collecte.py : envoi.py le notera dans deja_vus.json
                 "id": article["id"],
                 "sujet": cle_sujet,
@@ -497,10 +558,10 @@ def main():
                 "source": article["source"],
                 "etiquette": article["etiquette"],
                 "date": article["date"],
-                "resume": resultat["resume"],
-                "raison": resultat["raison"],
+                "resume": choix["resume"],
+                "raison": choix["raison"],
                 "ia": nom_modele,
-            }
+            })
         afficher_resultat(cle_sujet, candidats, resultat, nom_modele)
 
     afficher_bilan(len(articles), len(nouveaux), bilans)

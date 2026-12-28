@@ -3,49 +3,49 @@
 # Étiquettes : institution | presse | engagee
 # Sujets :
 #   1 souverainete   Souveraineté numérique : la France peut-elle se passer de Microsoft ?
-#   2 ipv6           IPv6 en France
+#   2 reseaux        Réseaux et Internet
 #   3 opensource     Open source en entreprise : jusqu'où, et quelles limites ?
 #   4 ia_ecologie    L'impact environnemental réel de l'IA
 #   5 ia_metiers     Quels métiers informatiques l'IA transforme-t-elle ?
-#   6 ia_cyber       L'IA dans la cybersécurité
-#   7 ia_avancees    Les avancées majeures de l'IA
+#   6 cyber          Cybersécurité
+#   7 ia_avancees    Avancées de l'IA
 
 sources:
   # --- Presse généraliste tech (plusieurs sujets) ---
   - nom: Next
     url: https://next.ink/feed/
     etiquette: presse
-    sujets: [souverainete, opensource, ia_ecologie, ia_metiers, ia_cyber, ipv6]
+    sujets: [souverainete, opensource, ia_ecologie, ia_metiers, cyber, reseaux]
   - nom: Le Monde Informatique
     url: https://www.lemondeinformatique.fr/flux-rss/thematique/toutes-les-actualites/rss.xml
     etiquette: presse
-    sujets: [souverainete, opensource, ia_metiers, ia_cyber, ia_avancees]
+    sujets: [souverainete, opensource, ia_metiers, cyber, ia_avancees, reseaux]
   - nom: LeMagIT
     url: https://www.lemagit.fr/rss/ContentSyndication.xml
     etiquette: presse
-    sujets: [souverainete, opensource, ia_cyber]
-  - nom: JDN
-    url: https://www.journaldunet.com/rss/
-    etiquette: presse
-    sujets: [ia_metiers, souverainete, ia_avancees]
+    sujets: [souverainete, opensource, cyber, reseaux]
 
-  # --- IPv6 ---
+  # --- Réseaux et Internet ---
   - nom: Arcep (Internet et numérique)
     url: https://www.arcep.fr/actualites/suivre-actualite-regulation-arcep/grand-dossier-internet-et-numerique/rss.xml
     etiquette: institution
-    sujets: [ipv6]
+    sujets: [reseaux]
   - nom: Arcep (communiqués)
     url: https://www.arcep.fr/actualites/suivre-actualite-regulation-arcep/communiques-de-presse/rss.xml
     etiquette: institution
-    sujets: [ipv6]
+    sujets: [reseaux]
   - nom: Blog de Stéphane Bortzmeyer
     url: https://www.bortzmeyer.org/feed-full.atom
     etiquette: presse
-    sujets: [ipv6]
+    sujets: [reseaux]
   - nom: RIPE Labs
     url: https://labs.ripe.net/rss/
     etiquette: institution
-    sujets: [ipv6]
+    sujets: [reseaux]
+  - nom: Blog de Cloudflare
+    url: https://blog.cloudflare.com/rss/
+    etiquette: engagee
+    sujets: [reseaux]
 
   # --- Open source ---
   - nom: April
@@ -81,37 +81,49 @@ sources:
     etiquette: engagee
     sujets: [ia_metiers]
 
-  # --- IA et cybersécurité ---
+  # --- Cybersécurité ---
   - nom: CERT-FR (bulletins d'actualité)
     url: https://cert.cyber.gouv.fr/actualite/feed/
     etiquette: institution
-    sujets: [ia_cyber]
+    sujets: [cyber]
   - nom: CERT-FR (menaces et incidents)
     url: https://cert.cyber.gouv.fr/cti/feed/
     etiquette: institution
-    sujets: [ia_cyber]
+    sujets: [cyber]
   - nom: CNIL
     url: https://www.cnil.fr/fr/rss.xml
     etiquette: institution
-    sujets: [ia_cyber]
+    sujets: [cyber]
   - nom: BleepingComputer
     url: https://www.bleepingcomputer.com/feed/
     etiquette: presse
-    sujets: [ia_cyber]
+    sujets: [cyber]
   - nom: The Hacker News
     url: https://feeds.feedburner.com/TheHackersNews
     etiquette: presse
-    sujets: [ia_cyber]
+    sujets: [cyber]
+  - nom: IT-Connect
+    url: https://www.it-connect.fr/feed/
+    etiquette: presse
+    sujets: [cyber, reseaux]
+  - nom: ZATAZ
+    url: https://www.zataz.com/feed/
+    etiquette: presse
+    sujets: [cyber]
+  - nom: Cyberattaque.org
+    url: https://www.cyberattaque.org/feed/
+    etiquette: presse
+    sujets: [cyber]
 
   # --- Avancées de l'IA ---
   - nom: Google DeepMind
     url: https://deepmind.google/blog/rss.xml
     etiquette: engagee
-    sujets: [ia_avancees, ia_cyber]
+    sujets: [ia_avancees, cyber]
   - nom: OpenAI
     url: https://openai.com/news/rss.xml
     etiquette: engagee
-    sujets: [ia_avancees, ia_cyber]
+    sujets: [ia_avancees, cyber]
   - nom: Mistral AI
     url: https://mistral.ai/news/rss
     etiquette: engagee
