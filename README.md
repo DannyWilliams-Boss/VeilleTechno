@@ -67,6 +67,6 @@ Les clés restent dans `.env`, que Git ignore. Sur GitHub, elles sont rangées d
 
 ## En savoir plus
 
-La documentation technique, avec les schémas et mes choix expliqués, est sur [mon profil LinkedIn](ADRESSE_DE_MON_PROFIL).
+La documentation technique, avec les schémas et mes choix expliqués, est sur [mon profil LinkedIn] --> DRIA BEZZINE
 
 Projet sous [licence MIT](LICENSE).
