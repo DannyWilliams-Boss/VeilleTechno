@@ -54,16 +54,16 @@ CODES_FORMAT_REFUSE = {400, 404}
 # Longueur maximale d'un message classique (un message enrichi accepte 32 768 caractères)
 LONGUEUR_MAX_CLASSIQUE = 4096
 
-# Ligne de séparation du message classique, qui ne connaît pas la balise <hr/>
+# Ligne de séparation entre deux sujets du message classique, qui ne connaît pas la balise <hr/>
 SEPARATION_CLASSIQUE = "\n\n──────────────\n\n"
 
 EMOJIS = {
     "souverainete": "🏛️",
-    "ipv6": "🌐",
+    "reseaux": "🌐",
     "opensource": "🐧",
     "ia_ecologie": "🌱",
     "ia_metiers": "💼",
-    "ia_cyber": "🛡️",
+    "cyber": "🛡️",
     "ia_avancees": "🚀",
 }
 
@@ -128,9 +128,19 @@ def articles_tries(veille):
     return sorted(veille["articles"], key=lambda article: ordre.index(article["sujet"]))
 
 
-def nom_sujet(article):
+def articles_par_sujet(veille):
+    """
+    Range les articles par sujet, dans l'ordre des 7 sujets.
+    Renvoie un dictionnaire : code du sujet -> liste de ses articles.
+    """
+    groupes = {}
+    for article in articles_tries(veille):
+        groupes.setdefault(article["sujet"], []).append(article)
+    return groupes
+
+
+def nom_sujet(cle):
     """Nom du sujet précédé de son emoji."""
-    cle = article["sujet"]
     return f"{EMOJIS[cle]} {proteger(collecte.SUJETS[cle])}"
 
 
@@ -172,25 +182,25 @@ def phrase_sujets_en_panne(veille):
 def construire_enrichi(veille, jour):
     """
     Construit le message enrichi, en HTML.
-    <h1> et <h2> sont de vrais titres, <hr/> est une ligne de séparation.
+    <h1> et <h2> sont de vrais titres, <hr/> est une ligne de séparation entre deux sujets.
+    Le nom du sujet n'apparaît qu'une fois, avant ses articles.
     """
     morceaux = []
     phrase = phrase_sans_article(veille)
     if phrase:
         morceaux.append(f"<p>{proteger(phrase)}</p>")
     else:
-        articles = articles_tries(veille)
         morceaux.append(f"<h1>{titre_du_jour(jour)}</h1>")
-        morceaux.append(f"<p>{nombre_articles(articles)}</p>")
-        blocs = []
-        for article in articles:
-            blocs.append("\n".join([
-                f"<h2><b>{nom_sujet(article)}</b></h2>",
-                f"<p><b>{proteger(article['titre'])}</b></p>",
-                f"<p><i>{source_et_etiquette(article)}</i></p>",
-                f"<p>{proteger(article['resume'])}</p>",
-                f"<p>{lien_article(article)}</p>",
-            ]))
+        morceaux.append(f"<p>{nombre_articles(veille['articles'])}</p>")
+        blocs = []  # un bloc par sujet
+        for cle, articles in articles_par_sujet(veille).items():
+            lignes = [f"<h2><b>{nom_sujet(cle)}</b></h2>"]
+            for article in articles:
+                lignes.append(f"<p><b>{proteger(article['titre'])}</b></p>")
+                lignes.append(f"<p><i>{source_et_etiquette(article)}</i></p>")
+                lignes.append(f"<p>{proteger(article['resume'])}</p>")
+                lignes.append(f"<p>{lien_article(article)}</p>")
+            blocs.append("\n".join(lignes))
         morceaux.append("\n<hr/>\n".join(blocs))
 
     en_panne = phrase_sujets_en_panne(veille)
@@ -215,31 +225,40 @@ def construire_classiques(veille, jour):
     if phrase:
         return [proteger(phrase) + fin]
 
-    articles = articles_tries(veille)
-    blocs = []
-    for article in articles:
-        blocs.append("\n".join([
-            f"<b>{nom_sujet(article)}</b>",
-            "",
-            f"<b>{proteger(article['titre'])}</b>",
-            f"<i>{source_et_etiquette(article)}</i>",
-            "",
-            proteger(article["resume"]),
-            "",
-            lien_article(article),
-        ]))
+    blocs = []        # un bloc par article
+    separations = []  # ce qui sépare chaque bloc du précédent
+    rappels = []      # ce qu'on écrit avant le bloc si le message est coupé juste avant lui
+    for cle, articles in articles_par_sujet(veille).items():
+        for position, article in enumerate(articles):
+            bloc = "\n".join([
+                f"<b>{proteger(article['titre'])}</b>",
+                f"<i>{source_et_etiquette(article)}</i>",
+                "",
+                proteger(article["resume"]),
+                "",
+                lien_article(article),
+            ])
+            if position == 0:
+                # Premier article du sujet : le nom du sujet est collé à lui
+                blocs.append(f"<b>{nom_sujet(cle)}</b>\n\n{bloc}")
+                separations.append(SEPARATION_CLASSIQUE)
+                rappels.append("")
+            else:
+                blocs.append(bloc)
+                separations.append("\n\n")
+                rappels.append(f"<b>{nom_sujet(cle)} (suite)</b>\n\n")
     # L'en-tête reste avec le premier article, et la phrase du bas avec le dernier
-    blocs[0] = f"<b>{titre_du_jour(jour)}</b>\n{nombre_articles(articles)}\n\n{blocs[0]}"
+    blocs[0] = f"<b>{titre_du_jour(jour)}</b>\n{nombre_articles(veille['articles'])}\n\n{blocs[0]}"
     blocs[-1] += fin
 
     # Telegram compte sans les balises : compter avec elles laisse une marge
     messages = [blocs[0]]
-    for bloc in blocs[1:]:
-        essai = messages[-1] + SEPARATION_CLASSIQUE + bloc
+    for separation, rappel, bloc in zip(separations[1:], rappels[1:], blocs[1:]):
+        essai = messages[-1] + separation + bloc
         if len(essai) <= LONGUEUR_MAX_CLASSIQUE:
             messages[-1] = essai
         else:
-            messages.append(bloc)
+            messages.append(rappel + bloc)
     return messages
 
 

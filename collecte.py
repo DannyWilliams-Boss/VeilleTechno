@@ -52,15 +52,23 @@ DUREE_MEMOIRE_JOURS = 30
 # Longueur maximale de la courte description
 LONGUEUR_DESCRIPTION = 300
 
+# Phrase ajoutée par certains sites (IT-Connect, ZATAZ, Cyberattaque.org) à la fin de
+# leurs descriptions, par exemple : <p>Le post <a>Titre</a> a été publié sur <a>Site</a>.</p>
+# On ne reconnaît que ce paragraphe précis, placé tout à la fin ($).
+PHRASE_DE_FIN = re.compile(
+    r"<p>\s*(?:Le post|L['’]article|Cet article)\s+<a [^>]*>[^<]*</a>\s+"
+    r"(?:a été publié sur|est apparu en premier sur)\s+<a [^>]*>[^<]*</a>\s*\.?\s*</p>\s*$"
+)
+
 # Noms lisibles des sujets, dans l'ordre d'affichage (repris des commentaires de sources.yaml)
 SUJETS = {
     "souverainete": "Souveraineté numérique",
-    "ipv6": "IPv6 en France",
+    "reseaux": "Réseaux et Internet",
     "opensource": "Open source en entreprise",
     "ia_ecologie": "Impact environnemental de l'IA",
     "ia_metiers": "IA et métiers de l'informatique",
-    "ia_cyber": "IA et cybersécurité",
-    "ia_avancees": "Avancées majeures de l'IA",
+    "cyber": "Cybersécurité",
+    "ia_avancees": "Avancées de l'IA",
 }
 
 # Journal d'exécution : les messages s'affichent dans le terminal avec l'heure et le niveau
@@ -124,6 +132,7 @@ def nettoyer_description(texte):
     """Retire le HTML d'une description et la raccourcit."""
     # On décode d'abord : certains flux (LeMagIT) écrivent leurs balises &lt;p&gt;
     texte = html.unescape(texte or "")              # &lt;p&gt; -> <p>, &eacute; -> é, etc.
+    texte = PHRASE_DE_FIN.sub("", texte)            # enlève « Le post … a été publié sur … »
     texte = re.sub(r"<[^>]+>", " ", texte)          # enlève les balises <...>
     texte = html.unescape(texte)                    # codes encodés deux fois (&amp;nbsp;)
     texte = " ".join(texte.split())                 # espaces et retours à la ligne en trop
