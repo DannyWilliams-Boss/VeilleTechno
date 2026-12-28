@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-28",
+  "envoye": true,
+  "articles": [
+    {
+      "id": "https://thenewstack.io/?p=22847471",
+      "sujet": "ia_metiers",
+      "titre": "Perplexity’s AI agents audit its code every morning — session switching is now 37% faster",
+      "lien": "https://thenewstack.io/perplexity-agents-faster-sessions/",
+      "source": "The New Stack",
+      "etiquette": "presse",
+      "date": "2026-12-26T15:00:00+00:00",
+      "resume": "Perplexity utilise des agents d'IA qui auditent son code chaque matin. En enquêtant sur un ralentissement de son application web sous Safari, l’un de ces agents a permis d’améliorer la commutation de sessions, qui est maintenant 37 % plus rapide.",
+      "raison": "Article montre l’impact concret de l’IA sur les pratiques de développement.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "sujet": "ia_cyber",
+      "titre": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "lien": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "source": "BleepingComputer",
+      "etiquette": "presse",
+      "date": "2026-12-26T16:49:38+00:00",
+      "resume": "Orlando Health a confirmé que les récentes perturbations de son système informatique ont été provoquées par une cyberattaque alimentée par l’IA, appelée ARTEX, qui a contraint l’organisation à mettre ses systèmes informatiques hors ligne.",
+      "raison": "L’article porte directement sur une cyberattaque utilisant l’IA, correspondant à l’angle attaquants.",
+      "ia": "openai/gpt-oss-120b"
+    }
+  ],
+  "sujets_en_panne": [],
+  "envoye_le": "2026-12-28T05:18:52+01:00"
+}
