@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-29",
+  "envoye": true,
+  "articles": [
+    {
+      "id": "https://www.lemagit.fr/actualites/366656165/SecNumCloud-France-2030-met-75-millions-pour-developper-les-services-dIA",
+      "sujet": "souverainete",
+      "titre": "SecNumCloud : France 2030 met 75 million€ pour développer les services d’IA « de confiance »",
+      "lien": "https://www.lemagit.fr/actualites/366656165/SecNumCloud-France-2030-met-75-millions-pour-developper-les-services-dIA",
+      "source": "LeMagIT",
+      "etiquette": "presse",
+      "date": "2026-12-28T08:55:00+00:00",
+      "resume": "L’État français alloue 75 millions d’euros pour enrichir les services cloud labellisés SecNumCloud et développer des services d’IA, notamment dans l’analytique, la gestion des identités et la cybersécurité. Cette somme sera attribuée via un appel à projets visant à renforcer les offres cloud de confiance en France.",
+      "raison": "Il porte directement sur la souveraineté numérique française en soutenant des alternatives cloud, ce qui répond à la question de dépendance à Microsoft.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://lwn.net/Articles/1116771/",
+      "sujet": "opensource",
+      "titre": "A pause for man-pages maintenance",
+      "lien": "https://lwn.net/Articles/1116771/",
+      "source": "LWN.net",
+      "etiquette": "presse",
+      "date": "2026-12-28T20:09:02+00:00",
+      "resume": "L’article indique qu’Alejandro Colomar, mainteneur des pages de manuel Linux, a annoncé qu’il ne peut plus soutenir économiquement son travail et suspend indéfiniment la maintenance du projet. Cette interruption montre une limite de fiabilité pour les entreprises qui s’appuient sur cet élément de l’open source.",
+      "raison": "Il illustre une limite économique de la maintenance d’un composant open source essentiel pour les entreprises.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://thenewstack.io/?p=22847475",
+      "sujet": "ia_metiers",
+      "titre": "Human code review may not survive 2027",
+      "lien": "https://thenewstack.io/human-code-review-2027/",
+      "source": "The New Stack",
+      "etiquette": "presse",
+      "date": "2026-12-28T16:01:00+00:00",
+      "resume": "Des agents d'IA écrivent du code plus rapidement que les humains ne peuvent le lire ; les dirigeants techniques prévoient que les vérifications automatisées remplaceront la revue de code humaine, ne laissant aux développeurs que le rôle de choisir ce qui mérite d'être construit.",
+      "raison": "L'article traite précisément de la transformation du métier de développeur par l'IA et indique les changements concrets attendus.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://next.ink/?post_type=brief_article&p=275865",
+      "sujet": "cyber",
+      "titre": "☕️ Nouvelle fuite de données à Bercy, cette fois au service de consultation du plan cadastral",
+      "lien": "https://next.ink/brief-article/nouvelle-fuite-de-donnees-a-bercy-cette-fois-au-service-de-consultation-du-plan-cadastral/",
+      "source": "Next",
+      "etiquette": "presse",
+      "date": "2026-12-28T20:28:14+00:00",
+      "resume": "Le ministère de l’Économie a de nouveau été la cible d’une intrusion qui a conduit à un vol de données, selon l’AFP relayée par Le Monde. Bercy a annoncé que l’attaque a eu lieu dans la nuit du 23 décembre.",
+      "raison": "Fuite de données d’un service public français, très pertinente pour le sujet.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.zataz.com/?p=49316",
+      "sujet": "cyber",
+      "titre": "Avantages Jeunes : 1,8 million de fiches revendiquées",
+      "lien": "https://www.zataz.com/avantages-jeunes-18-million-de-fiches-revendiquees/",
+      "source": "ZATAZ",
+      "etiquette": "presse",
+      "date": "2026-12-28T17:02:42+00:00",
+      "resume": "Un pirate a revendiqué le vol de 1,8 million de fiches du service Avantages Jeunes, incluant notamment des données de mineurs.",
+      "raison": "Violation massive de données personnelles en France, illustrant les risques de fuites.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.it-connect.fr/?p=121799",
+      "sujet": "cyber",
+      "titre": "Microsoft Teams : vous pouvez enfin choisir les extensions de fichiers à bloquer",
+      "lien": "https://www.it-connect.fr/microsoft-teams-extensions-fichiers-bloquees/",
+      "source": "IT-Connect",
+      "etiquette": "presse",
+      "date": "2026-12-28T15:36:00+00:00",
+      "resume": "Microsoft Teams permet désormais aux administrateurs de choisir les extensions de fichiers à bloquer dans les messages, offrant ainsi un contrôle renforcé des échanges.",
+      "raison": "Modification de sécurité concrète utile aux administrateurs d’entreprise.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+      "sujet": "cyber",
+      "titre": "Microsoft to disable Exchange Online basic auth by default in January",
+      "lien": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+      "source": "BleepingComputer",
+      "etiquette": "presse",
+      "date": "2026-12-28T14:39:18+00:00",
+      "resume": "Microsoft a averti ses clients qu’il désactivera par défaut l’authentification SMTP basique pour Exchange Online à la fin janvier 2027.",
+      "raison": "Changement de sécurité majeur pour les services Microsoft, impactant les admins.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.lemondeinformatique.fr/cybersecurite-conformite/papercut-ng-et-mf-des-attaques-assistees-par-ia-exploitent-plusieurs-failles",
+      "sujet": "cyber",
+      "titre": "PaperCut NG et MF : des attaques assistées par IA exploitent plusieurs failles",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/papercut-ng-et-mf-des-attaques-assistees-par-ia-exploitent-plusieurs-failles",
+      "source": "Le Monde Informatique",
+      "etiquette": "presse",
+      "date": "2026-12-28T14:32:02+00:00",
+      "resume": "Des attaquants enchaînent plusieurs vulnérabilités des serveurs d’impression PaperCut NG et MF avec l’aide de l’IA, selon l’éditeur, qui a été alerté par des spécialistes du renseignement et des chercheurs d’Anthropic.",
+      "raison": "Exemple d’attaques utilisant l’IA contre un outil d’entreprise, en phase avec l’angle choisi.",
+      "ia": "openai/gpt-oss-120b"
+    }
+  ],
+  "sujets_en_panne": [],
+  "envoye_le": "2026-12-29T05:16:36+01:00"
+}
