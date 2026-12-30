@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-30",
+  "envoye": true,
+  "articles": [
+    {
+      "id": "https://www.lemagit.fr/tribune/2026-lannee-des-veritables-debuts-de-linference-locale",
+      "sujet": "souverainete",
+      "titre": "2026, l’année des véritables débuts de l’inférence locale",
+      "lien": "https://www.lemagit.fr/tribune/2026-lannee-des-veritables-debuts-de-linference-locale",
+      "source": "LeMagIT",
+      "etiquette": "presse",
+      "date": "2026-12-28T12:17:00+00:00",
+      "resume": "Le premier semestre 2026 a été notamment marqué par plusieurs évènements remarqués dans le domaine de l’intelligence artificielle générative sur le endpoint, c’est‑à‑dire sur les terminaux tels que les smartphones, les machines de bureau ou les ordinateurs portables.",
+      "raison": "Article le plus proche du thème de souveraineté numérique en abordant l’inférence locale d’IA, qui concerne la dépendance aux services cloud.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.it-connect.fr/?p=121839",
+      "sujet": "reseaux",
+      "titre": "BunkerBuster : une faille du noyau Linux rend accessibles des services bloqués par le pare-feu",
+      "lien": "https://www.it-connect.fr/bunkerbuster-cve-2026-157642-faille-noyau-linux/",
+      "source": "IT-Connect",
+      "etiquette": "presse",
+      "date": "2026-12-29T22:00:00+00:00",
+      "resume": "BunkerBuster (CVE‑2026‑157642) est une faille du noyau Linux qui permet d’accéder à des services bloqués par le pare‑feu en IPv6. Le correctif consiste à appliquer le patch du noyau.",
+      "raison": "Traite d’une faille réseau affectant IPv6, en lien avec l’angle sur IPv6 et les outils/protocoles réseau",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.lemondeinformatique.fr/cybersecurite-conformite/red-hat-met-ansible-galaxy-hors-ligne-apres-la-compromission-du-registre",
+      "sujet": "opensource",
+      "titre": "Red Hat met Ansible Galaxy hors ligne après la compromission du registre",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/red-hat-met-ansible-galaxy-hors-ligne-apres-la-compromission-du-registre",
+      "source": "Le Monde Informatique",
+      "etiquette": "presse",
+      "date": "2026-12-29T14:45:00+00:00",
+      "resume": "Une faille zero‑day dans le processus d’importation des collections Ansible a été exploitée, exposant des identifiants AWS et des jetons d’accès GitHub, ce qui a conduit Red Hat à mettre Ansible Galaxy hors ligne. Les entreprises sont invitées à contrôler l’intégrité des composants téléchargés depuis le 7 début décembre.",
+      "raison": "Illustre les limites de l’usage de l’open source en entreprise à cause de risques de sécurité.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "b1af6214-1a59-4309-8484-920746d31d04",
+      "sujet": "ia_metiers",
+      "titre": "The results of the 2026 Developer Survey are here!",
+      "lien": "https://stackoverflow.blog/2026/12/29/the-results-of-the-2026-developer-survey-are-here/",
+      "source": "Stack Overflow Blog",
+      "etiquette": "engagee",
+      "date": "2026-12-29T15:00:00+00:00",
+      "resume": "Le sondage 2026 des développeurs a été publié et met en avant des résultats intéressants sur la vie des techniciens, les technologies qu’ils utilisent, l’usage de l’IA, et d’autres aspects.",
+      "raison": "L’article fournit des données concrètes sur l’utilisation de l’IA par les professionnels du secteur, correspondant à l’angle sur les métiers transformés.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-bercy-et-la-grande-loge-de-francevictimes-de-vols-de-donnees",
+      "sujet": "cyber",
+      "titre": "Cyberattaques : Bercy et la Grande Loge de France victimes de vols de données",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-bercy-et-la-grande-loge-de-francevictimes-de-vols-de-donnees",
+      "source": "Le Monde Informatique",
+      "etiquette": "presse",
+      "date": "2026-12-29T14:56:49+00:00",
+      "resume": "Deux organisations françaises, le ministère de l'Économie et la Grande Loge de France, ont confirmé des incidents de sécurité survenus à la fin du mois de décembre. L'intrusion chez Bercy concerne le site cadastre.gouv.fr. De son côté, la Grande Loge de France a reconnu le piratage d'une plateforme documentaire externe.",
+      "raison": "L'article rapporte des cyberattaques et des vols de données avérés au sein d'organisations en France.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://www.it-connect.fr/?p=121837",
+      "sujet": "cyber",
+      "titre": "Citrix Endpoint Management piraté : les clients Cloud doivent renouveler tous leurs secrets",
+      "lien": "https://www.it-connect.fr/citrix-endpoint-management-cyberattaque-cve-2026-90436/",
+      "source": "IT-Connect",
+      "etiquette": "presse",
+      "date": "2026-12-29T15:16:20+00:00",
+      "resume": "Un pirate a dérobé des données de clients dans Citrix Endpoint Management le 24 décembre 2026. L'incident contraint les utilisateurs de la version Cloud à renouveler l'ensemble de leurs secrets. Les éléments à remplacer comprennent notamment les identifiants et les certificats.",
+      "raison": "Cet incident affecte un outil d'entreprise clé et implique des mesures directes pour les administrateurs.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://www.it-connect.fr/?p=121909",
+      "sujet": "cyber",
+      "titre": "PaperCut NG/MF : sept failles corrigées en urgence face à des attaques automatisées par IA",
+      "lien": "https://www.it-connect.fr/papercut-ng-mf-failles-cve-2026-160619-160620/",
+      "source": "IT-Connect",
+      "etiquette": "presse",
+      "date": "2026-12-29T23:32:53+00:00",
+      "resume": "Les versions 26.0.8 et 25.0.15 de PaperCut NG et MF corrigent en urgence sept failles de sécurité, dont deux sont classées critiques. Cette mise à jour intervient alors que des attaques automatisées s'appuyant sur l'intelligence artificielle ciblent actuellement ces faiblesses.",
+      "raison": "Le sujet couvre des correctifs urgents sur un outil d'entreprise face à des attaques exploitant l'IA.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://www.it-connect.fr/?p=121864",
+      "sujet": "cyber",
+      "titre": "GLPI : la CISA alerte sur deux failles exploitées, dont une corrigée en 2020",
+      "lien": "https://www.it-connect.fr/glpi-failles-exploitees-cisa-cve-2026-52728/",
+      "source": "IT-Connect",
+      "etiquette": "presse",
+      "date": "2026-12-29T20:48:00+00:00",
+      "resume": "La CISA a émis une alerte concernant deux vulnérabilités activement exploitées dans la solution de gestion GLPI. L'une d'entre elles touche le plugin GenericObject, tandis que l'autre avait été corrigée en 2020.",
+      "raison": "Cette alerte de sécurité vise un outil de gestion de parc informatique largement déployé en entreprise.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-confirme-le-vol-de-code-de-deux-modeles-gemini-4",
+      "sujet": "cyber",
+      "titre": "Google confirme le vol de code de deux modèles Gemini 4",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-confirme-le-vol-de-code-de-deux-modeles-gemini-4",
+      "source": "Le Monde Informatique",
+      "etiquette": "presse",
+      "date": "2026-12-29T16:07:58+00:00",
+      "resume": "Google a annoncé l'intrusion d'un attaquant dans un environnement cloud de test à l'aide d'un identifiant salarié. Des copies du code des modèles Gemini 4 Hydrogen et Carbon ont été dérobées. L'entreprise n'a pas indiqué si les poids de ces deux modèles avaient également été dérobés.",
+      "raison": "Ce fait documente une cyberattaque avec fuite de code liée directement au domaine des modèles d'IA.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://www.lemondeinformatique.fr/donnees-ia/reflection-ai-fait-tourner-beam-1-0-sur-quatre-gpu-nvidia-b300",
+      "sujet": "ia_avancees",
+      "titre": "Reflection AI fait tourner Beam 1.0 sur quatre GPU Nvidia B300",
+      "lien": "https://www.lemondeinformatique.fr/donnees-ia/reflection-ai-fait-tourner-beam-1-0-sur-quatre-gpu-nvidia-b300",
+      "source": "Le Monde Informatique",
+      "etiquette": "presse",
+      "date": "2026-12-29T15:15:50+00:00",
+      "resume": "Reflection AI parvient à exécuter son modèle Beam 1.0 de 501 milliards de paramètres sur quatre GPU Nvidia B300, contre huit auparavant en format BF16. Grâce à une quantification en FP8 et NVFP4, le modèle conserve sa fenêtre de contexte d'un million de tokens.",
+      "raison": "Cet article s'inscrit au cœur des innovations de modèles d'IA en présentant une optimisation matérielle chiffrée pour un modèle massif.",
+      "ia": "gemini-3.8-flash"
+    }
+  ],
+  "sujets_en_panne": [],
+  "envoye_le": "2026-12-30T05:17:54+01:00"
+}
