@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-31",
+  "envoye": true,
+  "articles": [
+    {
+      "id": "https://www.lemagit.fr/actualites/366656080/En-2026-lIA-souveraine-fait-debat-en-Europe",
+      "sujet": "souverainete",
+      "titre": "En 2026, l’IA souveraine fait toujours débat en Europe",
+      "lien": "https://www.lemagit.fr/actualites/366656080/En-2026-lIA-souveraine-fait-debat-en-Europe",
+      "source": "LeMagIT",
+      "etiquette": "presse",
+      "date": "2026-12-30T09:20:00+00:00",
+      "resume": "En 2026, la souveraineté de l’IT reste un sujet de désaccord en Europe. Plusieurs annonces majeures montrent que la question d’indépendance devient de plus en plus prégnante dans le contexte géopolitique actuel. L’article souligne le problème de dépendre d’une puissance étrangère.",
+      "raison": "Traite de la souveraineté numérique et de la dépendance aux acteurs étrangers, ce qui correspond à l’angle sur la possibilité de se passer de Microsoft en France.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://thenewstack.io/?p=22847647",
+      "sujet": "opensource",
+      "titre": "The ‘No Claude’ license hit 25,000 GitHub stars in 10 days, but no longer names Anthropic",
+      "lien": "https://thenewstack.io/no-claude-license-mitnc/",
+      "source": "The New Stack",
+      "etiquette": "presse",
+      "date": "2026-12-30T16:42:24+00:00",
+      "resume": "Le nouveau licence « No Claude » autorise l’utilisation du code à tous, sauf pour Anthropic ; une version ultérieure pourrait exclure d’autres laboratoires d’IA. Elle a rapidement atteint 25 000 étoiles sur GitHub en dix jours, mais ne cite plus Anthropic.",
+      "raison": "il décrit une restriction concrète d’un projet open source, illustrant les limites d’usage en entreprise.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://next.ink/?p=268951",
+      "sujet": "ia_ecologie",
+      "titre": "[MàJ] Comparatif géant d’une centaine d’IA pour coder en local : 29 petits modèles jusqu’à 5B",
+      "lien": "https://next.ink/268951/comparatif-geant-de-100-ia-pour-coder-en-local-on-debute-avec-les-modeles-jusqua-5b/",
+      "source": "Next",
+      "etiquette": "presse",
+      "date": "2026-12-30T10:33:17+00:00",
+      "resume": "Next propose un comparatif d’environ une centaine de modèles d’IA génératives destinés au codage en local. L’équipe a mis au point un protocole maison avec des exercices non publiés sur Internet afin d’éviter la triche, et la première partie présente une série de 29 petits modèles allant jusqu’à 5 milliards de paramètres.",
+      "raison": "Article pertinent car il présente des modèles d’IA petits et locaux, illustrant l’IA frugale et son potentiel à réduire l’impact environnemental.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.technologyreview.com/?p=1151811",
+      "sujet": "ia_metiers",
+      "titre": "Job titles of the future: Neural implant trainer",
+      "lien": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
+      "source": "MIT Technology Review",
+      "etiquette": "presse",
+      "date": "2026-12-30T10:00:00+00:00",
+      "resume": "Nicholas Card a suivi, dès l’été 2023, la première d’une série de 84 séances d’entraînement avec Casey Harrell, activiste climatiste dont la parole était gravement altérée par la SLA. Quelques jours auparavant, des chirurgiens avaient implanté quatre micro‑électrodes dans le cortex moteur de la parole d’Harrell, créant ainsi un nouveau poste de « neural implant trainer ». Cette fonction consiste à entraîner l’utilisateur à contrôler l’implant pour restaurer la parole.",
+      "raison": "Le titre et la description décrivent un nouveau métier lié à l’IA, en adéquation avec l’angle demandé.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.zataz.com/?p=49404",
+      "sujet": "cyber",
+      "titre": "Cyberattaque : le site de l’Assemblée nationale défiguré",
+      "lien": "https://www.zataz.com/cyberattaque-le-site-de-lassemblee-nationale-defigure/",
+      "source": "ZATAZ",
+      "etiquette": "presse",
+      "date": "2026-12-30T07:33:44+00:00",
+      "resume": "Une cyberattaque a défiguré le site de l’Assemblée nationale, ce qui soulève la question d’un éventuel lien avec le piratage du cadastre.",
+      "raison": "attaque sur une institution française, pertinent pour le thème des cyberattaques en France",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://next.ink/?p=276188",
+      "sujet": "cyber",
+      "titre": "Face aux cyberattaques, l’État débranche des sites et prévient que ce n’est pas fini",
+      "lien": "https://next.ink/276188/face-aux-cyberattaques-letat-debranche-des-sites-et-previent-que-ce-nest-pas-fini/",
+      "source": "Next",
+      "etiquette": "presse",
+      "date": "2026-12-30T16:11:20+00:00",
+      "resume": "La France subit de nombreuses cyberattaques entraînant des fuites de données, même les systèmes officiels sont ciblés ; le gouvernement coupe l’accès à certains sites et lance des vagues de mises à jour, tant réactives que préventives, le Premier ministre affirme qu’ils n’hésiteront pas à agir.",
+      "raison": "illustre la réponse étatique aux cybermenaces en France",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-defender-xdr-surveille-les-echecs-de-remediation-automatisee",
+      "sujet": "cyber",
+      "titre": "Microsoft Defender XDR surveille les échecs de remédiation automatisée",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-defender-xdr-surveille-les-echecs-de-remediation-automatisee",
+      "source": "Le Monde Informatique",
+      "etiquette": "presse",
+      "date": "2026-12-30T14:23:34+00:00",
+      "resume": "Microsoft Defender XDR introduit la table SOCHealth, qui étend la surveillance des actions de réponse aux incidents, y compris celles déclenchées par des agents IA, et permet aux équipes de détecter les échecs d’automatisation et d’ajuster leurs configurations en préversion.",
+      "raison": "nouvelle fonctionnalité de sécurité utile aux administrateurs Windows",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "sujet": "cyber",
+      "titre": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "lien": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "source": "The Hacker News",
+      "etiquette": "presse",
+      "date": "2026-12-30T15:18:58+00:00",
+      "resume": "Une campagne d’exploitation massive a ciblé des milliers d’endpoints Citrix NetScaler en utilisant une faille d’authentification contournée, obtenant 94 sessions non autorisées en huit secondes et balayant 9 337 appareils dans 69 pays le 24 décembre 2026 ; la vulnérabilité a depuis été corrigée.",
+      "raison": "failles critiques d’un outil d’entreprise largement déployé",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-canal-et-monoprix-rejoignent-la-liste-des-entreprises-victimes-de-fuites-de-donnees",
+      "sujet": "cyber",
+      "titre": "Cyberattaques : Canal+ et Monoprix rejoignent la liste des entreprises victimes de fuites de données",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-canal-et-monoprix-rejoignent-la-liste-des-entreprises-victimes-de-fuites-de-donnees",
+      "source": "Le Monde Informatique",
+      "etiquette": "presse",
+      "date": "2026-12-30T13:35:16+00:00",
+      "resume": "Canal+ et Monoprix annoncent des incidents de sécurité susceptibles d’avoir exposé les données personnelles de leurs clients ; la compromission de Canal+ implique le prestataire Isoskèle, tandis que Monoprix indique avoir maîtrisé la situation.",
+      "raison": "fuites de données récentes affectant des entreprises françaises",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.lemondeinformatique.fr/it-direction/des-entreprises-europeennes-misent-sur-mistral-pour-reduire-leur-dependance-a-l-ia-americaine",
+      "sujet": "ia_avancees",
+      "titre": "Des entreprises européennes misent sur Mistral pour réduire leur dépendance à l'IA américaine",
+      "lien": "https://www.lemondeinformatique.fr/it-direction/des-entreprises-europeennes-misent-sur-mistral-pour-reduire-leur-dependance-a-l-ia-americaine",
+      "source": "Le Monde Informatique",
+      "etiquette": "presse",
+      "date": "2026-12-30T10:03:49+00:00",
+      "resume": "En juin, la suspension temporaire de deux modèles d'Anthropic a ravivé les inquiétudes de plusieurs entreprises européennes concernant la continuité de leurs services d'IA générative. En réponse, certaines révisent leur architecture applicative pour faciliter le changement de fournisseur, tandis qu’une autre mutualise ses solutions.",
+      "raison": "Article pertinent car il traite de l’adoption de nouveaux modèles d’IA européens et des mesures prises par les entreprises suite à une interruption de service, correspondant à l’angle des innovations en IA.",
+      "ia": "openai/gpt-oss-120b"
+    }
+  ],
+  "sujets_en_panne": [],
+  "envoye_le": "2026-12-31T05:16:16+01:00"
+}
