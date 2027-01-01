@@ -1,0 +1,116 @@
+{
+  "date": "2027-01-01",
+  "envoye": true,
+  "articles": [
+    {
+      "id": "https://www.it-connect.fr/?p=121967",
+      "sujet": "reseaux",
+      "titre": "ConfusedTCP : 48 minutes suffisent pour faire planter un serveur Linux à distance",
+      "lien": "https://www.it-connect.fr/confusedtcp-cve-2026-157840-faille-noyau-linux/",
+      "source": "IT-Connect",
+      "etiquette": "presse",
+      "date": "2026-12-31T05:00:00+00:00",
+      "resume": "La vulnérabilité ConfusedTCP, identifiée sous la référence CVE-2026-157840, permet de faire planter un serveur Linux à distance et sans authentification en 48 minutes. Des correctifs ainsi que des solutions de contournement existent pour remédier à ce dysfonctionnement.",
+      "raison": "L'article aborde une faille affectant la pile du protocole TCP sur les serveurs Linux, une information concrète et utile pour la gestion et la sécurité des réseaux.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://thenewstack.io/?p=22847657",
+      "sujet": "opensource",
+      "titre": "A developer offered Telegram a cut of his revenue to use its AI. Three weeks later, Telegram changed the license.",
+      "lien": "https://thenewstack.io/telegram-tinyasr-apache-license/",
+      "source": "The New Stack",
+      "etiquette": "presse",
+      "date": "2026-12-30T17:18:12+00:00",
+      "resume": "Début décembre, le développeur Kamoliddin Ashurov, créateur de l’assistant IA Momiq, a proposé à Telegram une part de ses revenus pour pouvoir utiliser la bibliothèque de reconnaissance vocale de Telegram. Trois semaines plus tard, Telegram a modifié la licence de cette bibliothèque.",
+      "raison": "Il montre comment un changement de licence peut restreindre l’usage de composants open source en entreprise.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "602411dd-1e31-480f-ac4b-4e848139a591",
+      "sujet": "ia_metiers",
+      "titre": "Why demand for code is infinite: How AI creates more developer jobs",
+      "lien": "https://stackoverflow.blog/2026/12/31/why-demand-for-code-is-infinite-how-ai-creates-more-developer-jobs/",
+      "source": "Stack Overflow Blog",
+      "etiquette": "engagee",
+      "date": "2026-12-31T15:00:00+00:00",
+      "resume": "L’article « Why demand for code is infinite : How AI creates more developer jobs » indique que, malgré l’avancée de l’IA, l’avenir du développement logiciel reste assuré et que la demande de code écrit par des humains est énorme. Cela implique une création supplémentaire d’emplois pour les développeurs.",
+      "raison": "Article choisi car il traite directement de la façon dont l’IA transforme les métiers du développement en générant une forte demande d’ingénieurs.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.it-connect.fr/?p=121981",
+      "sujet": "cyber",
+      "titre": "Parcoursup : le site d’information piraté, 2 millions d’enregistrements publiés par 0xRuby",
+      "lien": "https://www.it-connect.fr/parcoursup-piratage-site-information-decembre-2026/",
+      "source": "IT-Connect",
+      "etiquette": "presse",
+      "date": "2026-12-31T16:03:00+00:00",
+      "resume": "Le site d'information de Parcoursup a été piraté, entraînant la mise en ligne d'environ deux millions d'enregistrements contenant des données de candidats et de comptes. L’incident révèle une fuite massive d’informations personnelles liées à la procédure d’orientation étudiante.",
+      "raison": "Violation de données personnelles d’un service public français, très pertinente pour un étudiant.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.it-connect.fr/?p=121978",
+      "sujet": "cyber",
+      "titre": "TP-Link Omada : une faille critique permet d’exécuter du code à distance sur le contrôleur",
+      "lien": "https://www.it-connect.fr/tp-link-omada-controller-faille-cve-2026-126502/",
+      "source": "IT-Connect",
+      "etiquette": "presse",
+      "date": "2026-12-31T15:24:39+00:00",
+      "resume": "TP‑Link a publié un correctif pour six vulnérabilités affectant son contrôleur Omada, dont la CVE‑2026‑126502 qui autorise une exécution de code à distance. Les administrateurs doivent mettre à jour leurs appareils vers les versions indiquées pour éliminer ce risque.",
+      "raison": "Faille critique dans un équipement réseau couramment déployé en entreprise.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.lemondeinformatique.fr/cybersecurite-conformite/faille-de-securite-sur-239-modeles-de-pc-portables-asus-le-constructeur-revoit-ses-consignes",
+      "sujet": "cyber",
+      "titre": "Faille de sécurité sur 239 modèles de PC portables Asus : le constructeur revoit ses consignes",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/faille-de-securite-sur-239-modeles-de-pc-portables-asus-le-constructeur-revoit-ses-consignes",
+      "source": "Le Monde Informatique",
+      "etiquette": "presse",
+      "date": "2026-12-31T13:15:00+00:00",
+      "resume": "Une vulnérabilité du pilote de pavé tactile touche 239 modèles d’ordinateurs portables Asus, pouvant conduire à une élévation de privilèges sous Windows. Asus a modifié ses consignes, préconisant la suppression des fichiers vulnérables plutôt que le retrait complet des machines.",
+      "raison": "Impact large sur des appareils professionnels, nécessite une action de l’administrateur.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.it-connect.fr/?p=121942",
+      "sujet": "cyber",
+      "titre": "UniFi OS : cette faille critique permet de contourner l’authentification (CVE-2026-162357)",
+      "lien": "https://www.it-connect.fr/unifi-os-faille-critique-cve-2026-162357/",
+      "source": "IT-Connect",
+      "etiquette": "presse",
+      "date": "2026-12-31T09:00:00+00:00",
+      "resume": "Ubiquiti a publié des correctifs pour dix failles dans UniFi OS, dont la CVE‑2026‑162357 qui permet de contourner l’authentification sans disposer d’un compte. Les administrateurs doivent installer les versions corrigées pour protéger leurs réseaux.",
+      "raison": "Vulnérabilité d’authentification critique sur un système de gestion réseau largement utilisé.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "sujet": "cyber",
+      "titre": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "lien": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "source": "The Hacker News",
+      "etiquette": "presse",
+      "date": "2026-12-31T15:17:26+00:00",
+      "resume": "ZeroTier a annoncé une intrusion non autorisée dans ses systèmes, exploitant probablement une faille zero‑day dans la plateforme Legacy Central. L’incident, survenu du 18 au 22 décembre 2026, a conduit le fournisseur à recommander aux utilisateurs de recréer leurs réseaux.",
+      "raison": "Exemple d’attaque exploitant une vulnérabilité inconnue, intéressant pour la prévention.",
+      "ia": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "https://www.lemondeinformatique.fr/donnees-ia/sur-android-gemini-pourrait-poursuivre-les-conversations-hors-ligne-avec-gemma-4",
+      "sujet": "ia_avancees",
+      "titre": "Sur Android, Gemini pourrait poursuivre les conversations hors ligne avec Gemma 4",
+      "lien": "https://www.lemondeinformatique.fr/donnees-ia/sur-android-gemini-pourrait-poursuivre-les-conversations-hors-ligne-avec-gemma-4",
+      "source": "Le Monde Informatique",
+      "etiquette": "presse",
+      "date": "2026-12-31T13:45:00+00:00",
+      "resume": "Une analyse du code de l’application Google sur Android montre que les équipes travaillent sur un mode hors ligne de Gemini basé sur une version téléchargeable de Gemma 4. Cette fonctionnalité permettrait de passer d’un modèle local à un modèle hébergé dans le cloud au cours d’une même conversation, soulevant ainsi des questions sur la…",
+      "raison": "Il décrit une innovation concrète sur les nouveaux modèles IA et un mode hors ligne inédit.",
+      "ia": "openai/gpt-oss-120b"
+    }
+  ],
+  "sujets_en_panne": [],
+  "envoye_le": "2027-01-01T05:16:20+01:00"
+}
