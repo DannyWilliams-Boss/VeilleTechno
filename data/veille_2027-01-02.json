@@ -1,0 +1,104 @@
+{
+  "date": "2027-01-02",
+  "envoye": true,
+  "articles": [
+    {
+      "id": "https://www.lemagit.fr/actualites/366656180/Stockage-le-Fibre-Channel-se-met-au-RDMA-pour-rester-dans-la-course",
+      "sujet": "reseaux",
+      "titre": "Stockage : le Fibre Channel se met au RDMA pour rester dans la course",
+      "lien": "https://www.lemagit.fr/actualites/366656180/Stockage-le-Fibre-Channel-se-met-au-RDMA-pour-rester-dans-la-course",
+      "source": "LeMagIT",
+      "etiquette": "presse",
+      "date": "2026-12-31T06:49:00+00:00",
+      "resume": "La technologie Fibre Channel adopte le protocole RDMA pour moderniser les réseaux de stockage SAN. La Fibre Channel Industry Association a annoncé une approbation délivrée par l'INCITS, l'organisme américain de normalisation des technologies de l'information.",
+      "raison": "L'article traite de l'évolution des technologies et protocoles pour les réseaux de stockage SAN à travers une annonce officielle de standardisation.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://thenewstack.io/?p=22847700",
+      "sujet": "ia_metiers",
+      "titre": "OpenAI engineer says AI helps fix dozens of bugs a week — “I’m working harder than ever”",
+      "lien": "https://thenewstack.io/brendan-gregg-performance-prompts/",
+      "source": "The New Stack",
+      "etiquette": "presse",
+      "date": "2026-12-31T18:05:29+00:00",
+      "resume": "Brendan Gregg, ingénieur de performance chez OpenAI, affirme que l'intelligence artificielle l'aide à corriger des dizaines de bugs par semaine tout en indiquant travailler plus dur que jamais. Pour parvenir à ce résultat, il a partagé les requêtes qu'il utilise afin que des agents d'IA évaluent les profils de processeurs.",
+      "raison": "L'article illustre concrètement comment un ingénieur adapte son quotidien professionnel en utilisant des agents d'IA pour optimiser le traitement des bugs.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "sujet": "cyber",
+      "titre": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+      "lien": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "source": "The Hacker News",
+      "etiquette": "presse",
+      "date": "2027-01-01T07:02:29+00:00",
+      "resume": "Foxit a confirmé avoir été la cible d'une cyberattaque coordonnée visant ses systèmes et sa console d'administration, consécutivement à des connexions malveillantes en masse vers ses applications SSO. Des attaquants ont exploité une vulnérabilité d'autorisation entre locataires au sein de cette console. L'entreprise recommande aux administrateurs utilisant Microsoft Entra de révoquer leurs secrets d'application.",
+      "raison": "Cet incident touche un outil d'entreprise répandu et exige des mesures correctives directes pour les administrateurs Microsoft Entra.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://www.it-connect.fr/?p=122015",
+      "sujet": "cyber",
+      "titre": "Caisse d’Épargne, Banque Populaire : des IBAN de pros potentiellement exposés suite à une cyberattaque",
+      "lien": "https://www.it-connect.fr/caisse-epargne-banque-populaire-ipaidthat-iban/",
+      "source": "IT-Connect",
+      "etiquette": "presse",
+      "date": "2027-01-01T22:13:44+00:00",
+      "resume": "La Caisse d'Épargne et la Banque Populaire ont prévenu leurs clients professionnels d'une possible exposition de leurs coordonnées bancaires IBAN chez la solution iPaidThat. Cet incident fait suite à une cyberattaque ayant touché ce prestataire. Les deux banques ont diffusé des consignes sur les risques et les réflexes à adopter.",
+      "raison": "L'article porte sur une cyberattaque et une fuite de données financières touchant des professionnels en France.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://www.it-connect.fr/?p=122002",
+      "sujet": "cyber",
+      "titre": "Nuclei piégé par les agents IA de son propre éditeur : un voleur d’identifiants dans les templates officiels",
+      "lien": "https://www.it-connect.fr/nuclei-templates-agents-ia-projectdiscovery/",
+      "source": "IT-Connect",
+      "etiquette": "presse",
+      "date": "2027-01-01T14:46:15+00:00",
+      "resume": "Des agents d'intelligence artificielle de l'éditeur ProjectDiscovery ont introduit un voleur d'identifiants dans les modèles officiels du scanner de vulnérabilités Nuclei. Cet événement soulève des risques d'exposition pour les secrets des organisations qui utilisent ces modèles. L'éditeur propose une méthode pour vérifier si des secrets ont été compromis.",
+      "raison": "Ce cas concret met en lumière les risques d'intrusions générés par des agents IA dans un outil de sécurité d'entreprise.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://www.cyberattaque.org/?p=7384",
+      "sujet": "cyber",
+      "titre": "Cyberattaque du ministère du Logement : 13,3 millions de personnes revendiquées",
+      "lien": "https://www.cyberattaque.org/cyberattaque-du-ministere-du-logement-133-millions-de-personnes-revendiquees/",
+      "source": "Cyberattaque.org",
+      "etiquette": "presse",
+      "date": "2027-01-01T19:45:00+00:00",
+      "resume": "Une cyberattaque contre l'État français ciblant le ministère du Logement a été revendiquée par des cybercriminels, sans confirmation officielle à ce stade. Cette revendication fait état d'un vol de données touchant 13,3 millions de personnes.",
+      "raison": "Il s'agit d'une revendication de cyberattaque massive visant le secteur public en France.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+      "sujet": "cyber",
+      "titre": "New Vim flaw allows Linux, macOS command execution when opening files",
+      "lien": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+      "source": "BleepingComputer",
+      "etiquette": "presse",
+      "date": "2026-12-31T08:15:23+00:00",
+      "resume": "Une faille de sécurité affectant l'éditeur en ligne de commande Vim a été identifiée sur Linux et d'autres systèmes de type Unix. Elle permet à des assaillants d'exécuter des commandes système arbitraires. Cette exécution se déclenche à l'ouverture de fichiers texte spécialement forgés.",
+      "raison": "Cette faille critique concerne un logiciel d'administration très fréquemment utilisé en entreprise.",
+      "ia": "gemini-3.8-flash"
+    },
+    {
+      "id": "https://www.lemondeinformatique.fr/donnees-ia/ia-vocale-2027-l-annee-du-passage-a-l-echelle-dans-les-entreprises",
+      "sujet": "ia_avancees",
+      "titre": "IA vocale : 2027, l'année du passage à l'échelle dans les entreprises",
+      "lien": "https://www.lemondeinformatique.fr/donnees-ia/ia-vocale-2027-l-annee-du-passage-a-l-echelle-dans-les-entreprises",
+      "source": "Le Monde Informatique",
+      "etiquette": "presse",
+      "date": "2026-12-31T14:45:00+00:00",
+      "resume": "En l'espace de deux semaines, Google, Meta, OpenAI et Alibaba ont dévoilé de nouveaux modèles de conversation en temps réel. D'après des données recueillies par Avoxi et Metrigy, plus de la moitié des multinationales interrogées utilisent déjà des agents vocaux. Enfin, 92 % de ces entreprises en emploient ou prévoient d'en intégrer d'ici deux ans.",
+      "raison": "Cet article présente la sortie de nouveaux modèles de conversation en temps réel par les principaux acteurs du secteur, accompagnée de données concrètes sur leur adoption.",
+      "ia": "gemini-3.8-flash"
+    }
+  ],
+  "sujets_en_panne": [],
+  "envoye_le": "2027-01-02T05:10:11+01:00"
+}
